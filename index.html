@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christian Capuno — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2EC;
+    --surface: #EDEAE2;
+    --border: #D8D3C8;
+    --ink: #1A1814;
+    --ink-muted: #6B6660;
+    --ink-faint: #A09990;
+    --accent: #C4571A;
+    --accent-light: #F0DDD2;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Layout ── */
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Nav ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 6rem 0 5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: end;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 15px;
+    color: var(--ink-muted);
+    max-width: 420px;
+    line-height: 1.75;
+  }
+  .hero-meta {
+    text-align: right;
+  }
+  .hero-meta .available-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #2D7A4F;
+    background: #D6F0E3;
+    border: 1px solid #A8DEC3;
+    border-radius: 100px;
+    padding: 5px 12px;
+    margin-bottom: 1.5rem;
+  }
+  .available-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2D7A4F;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero-location {
+    font-size: 13px;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+  .hero-location svg { width: 14px; height: 14px; stroke: var(--ink-faint); }
+
+  /* ── Section ── */
+  section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-number {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--border);
+  }
+  .skill-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--accent-light); }
+  .skill-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 18px;
+  }
+  .skill-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .skill-level {
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .skill-bar {
+    margin-top: 0.6rem;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skill-bar-fill.visible { transform: scaleX(1); }
+
+  /* ── Education ── */
+  .edu-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .edu-year {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--ink-faint);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.05em;
+  }
+  .edu-content h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .edu-content p {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .edu-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #E8C4AF;
+    border-radius: 100px;
+    padding: 3px 10px;
+  }
+
+  /* ── Empty State ── */
+  .coming-soon {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .coming-soon-icon {
+    font-size: 32px;
+    margin-bottom: 0.75rem;
+  }
+  .coming-soon h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .coming-soon p {
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  /* ── Contact ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--border);
+  }
+  .contact-item {
+    background: var(--bg);
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .contact-item:hover { background: var(--accent-light); }
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--ink-muted); }
+  .contact-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 2.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .footer-mark {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0.5;
+  }
+
+  /* ── Animations ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-meta { text-align: left; }
+    .hero-location { justify-content: flex-start; }
+    .contact-grid { grid-template-columns: 1fr; }
+    nav { padding: 1.25rem 0; }
+    .nav-links { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-logo">CC.</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero fade-up">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Portfolio</p>
+      <h1>Christian<br /><em>Capuno</em></h1>
+      <p class="hero-bio">A motivated student with a growing passion for web development and programming. Currently building foundational skills and excited about what comes next.</p>
+    </div>
+    <div class="hero-meta">
+      <div class="available-badge">
+        <span class="dot"></span>
+        Open to opportunities
+      </div>
+      <p class="hero-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Davao, Philippines
+      </p>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <section id="skills" class="fade-up">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <p class="skill-name">HTML</p>
+        <p class="skill-level">Beginner</p>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w: 0.35" data-width="0.35"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <p class="skill-name">CSS</p>
+        <p class="skill-level">Beginner</p>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w: 0.30" data-width="0.30"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <p class="skill-name">Programming</p>
+        <p class="skill-level">Beginner</p>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w: 0.25" data-width="0.25"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔍</div>
+        <p class="skill-name">Problem solving</p>
+        <p class="skill-level">Learning</p>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w: 0.28" data-width="0.28"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="fade-up">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Present</div>
+      <div class="edu-content">
+        <h3>Davao Del Norte State College</h3>
+        <p>Currently enrolled as a student in Davao Del Norte, Philippines. Developing core knowledge in technology and computer science fundamentals.</p>
+        <span class="edu-tag">Currently enrolled</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="fade-up">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="coming-soon">
+      <div class="coming-soon-icon">📁</div>
+      <h4>Projects coming soon</h4>
+      <p>Working on building my first projects — check back soon!</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="fade-up">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="coming-soon">
+      <div class="coming-soon-icon">🌱</div>
+      <h4>Just getting started</h4>
+      <p>No work experience yet — excited for what's ahead.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="fade-up">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Get in touch</h2>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:chancapuno719@gmail.com">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">chancapuno719@gmail.com</p>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5 19.79 19.79 0 0 1 1.61 2.84 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.37 5.37l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">0981 523 9724</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Christian Capuno · Davao, Philippines</p>
+    <span class="footer-mark">CC.</span>
+  </footer>
+
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('fade-up')) {
+          entry.target.querySelectorAll('.skill-bar-fill').forEach((bar, i) => {
+            const w = parseFloat(bar.dataset.width);
+            setTimeout(() => {
+              bar.style.transform = `scaleX(${w})`;
+            }, i * 120 + 200);
+          });
+        }
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
